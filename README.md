@@ -17,6 +17,10 @@
   <a href="https://github.com/riet9">GitHub by riet9</a>
 </p>
 
+<p align="center">
+  <img src="cosmetics/docs/bot.gif" alt="Riet9 Royale Lab demo">
+</p>
+
 > [!WARNING]
 > This project is currently on indefinite hiatus. The repository is being kept online as a local bot lab, reference implementation, and experimental archive, but active development is paused for now.
 
