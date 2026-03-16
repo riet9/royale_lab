@@ -1,0 +1,14 @@
+.idea/
+.venv
+.vscode
+*.egg-info
+dist/
+build/
+__pycache__/
+*.pyc
+clashroyalebuildabot/debug
+clashroyalebuildabot/emulator/platform-tools
+env/
+crbab-venv/
+addon_for_bot/
+cosmetics/logoss.png

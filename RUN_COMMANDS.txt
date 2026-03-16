@@ -1,0 +1,117 @@
+Riet9 Royale Lab - useful commands
+=====================================
+
+All commands below assume PowerShell.
+Project root:
+D:\Programms\CR_bot\ClashRoyaleBuildABot-main
+
+
+1. Start the main app / bot GUI
+--------------------------------
+Starts the desktop UI. From there you can run the bot, switch heuristic/model,
+change settings, and watch logs/visualizer.
+
+& "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\main.py"
+
+
+2. Open the dataset labeler
+---------------------------
+Opens the raw dataset review tool where you can:
+- save manual labels
+- accept bot actions
+- reject bot actions
+- review human/event candidates
+
+& "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\tools\label_dataset.py"
+
+
+3. Recalibrate click capture bounds
+-----------------------------------
+Use this if you moved or resized the LDPlayer window.
+It will ask you to click the top-left and bottom-right corners of the actual
+game area inside LDPlayer.
+
+& "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\tools\calibrate_click_capture.py"
+
+
+4. Build human action candidates
+--------------------------------
+Builds human_action_candidate / human_action_low_confidence from action_events.
+Default behavior: only processes new sessions.
+
+& "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\tools\build_human_action_candidates.py"
+
+Force rebuild for all sessions:
+
+& "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\tools\build_human_action_candidates.py" --force
+
+
+5. Link action events to frames
+-------------------------------
+Builds event_labeled / event_low_confidence from action_events.jsonl.
+Useful when you want to review event-based candidate actions.
+
+& "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\tools\link_action_events.py"
+
+
+6. Build cleaned dataset
+------------------------
+Creates the strict dataset using only confirmed good labels.
+
+& "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\build_dataset.py" cleaned
+
+
+7. Train cleaned model
+----------------------
+Trains the safer / stricter model from the cleaned dataset.
+
+& "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\train_policy.py" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\artifacts\imitation_dataset_cleaned.csv" cleaned
+
+
+8. Build noisy dataset
+----------------------
+Creates the broader dataset using manual labels plus weaker signals
+(human/event/auto/bot_played with weights).
+
+& "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\build_dataset.py" noisy
+
+
+9. Train noisy model
+--------------------
+Trains the broader but less stable model from the noisy dataset.
+
+& "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\train_policy.py" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\artifacts\imitation_dataset_noisy.csv" noisy
+
+
+10. Useful folders
+------------------
+Raw dataset sessions:
+D:\Programms\CR_bot\ClashRoyaleBuildABot-main\clashroyalebuildabot\debug\dataset\raw
+
+Curated dataset:
+D:\Programms\CR_bot\ClashRoyaleBuildABot-main\clashroyalebuildabot\debug\dataset\curated
+
+Training artifacts:
+D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\artifacts
+
+
+11. Current recommended testing flow
+------------------------------------
+For core testing:
+- Start main app
+- Use Policy Mode = heuristic
+- Let bot play a few matches
+- Review bot_played frames in labeler
+
+For human data collection:
+- Start main app
+- Enable dataset logging
+- Set Collect only = on
+- Play matches manually
+- Run build_human_action_candidates.py
+- Optionally review in labeler
+
+For training:
+- Build cleaned or noisy dataset
+- Train the matching model
+- In the UI choose Policy Mode = model and Model Profile = cleaned/noisy

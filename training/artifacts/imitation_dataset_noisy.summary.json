@@ -1,0 +1,19 @@
+{
+  "mode": "noisy",
+  "dataset_root": "D:\\Programms\\CR_bot\\ClashRoyaleBuildABot-main\\clashroyalebuildabot\\debug\\dataset\\raw",
+  "output_csv": "D:\\Programms\\CR_bot\\ClashRoyaleBuildABot-main\\training\\artifacts\\imitation_dataset_noisy.csv",
+  "total_frames_seen": 1110,
+  "frames_used": 233,
+  "rows_written": 7675,
+  "positive_rows": 238,
+  "negative_rows": 7437,
+  "top_k_shortlist": 32,
+  "label_source_counts": {
+    "manual_labeled": 92,
+    "human_action_low_confidence": 50,
+    "human_action_candidate": 32,
+    "auto_low_confidence": 7,
+    "auto_labeled": 16,
+    "bot_played": 36
+  }
+}

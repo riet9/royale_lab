@@ -1,0 +1,10 @@
+{
+  "dataset_root": "D:\\Programms\\CR_bot\\ClashRoyaleBuildABot-main\\clashroyalebuildabot\\debug\\dataset",
+  "output_csv": "D:\\Programms\\CR_bot\\ClashRoyaleBuildABot-main\\training\\artifacts\\imitation_dataset.csv",
+  "total_frames_seen": 363,
+  "manual_labeled_frames_used": 19,
+  "rows_written": 399,
+  "positive_rows": 19,
+  "negative_rows": 380,
+  "top_k_shortlist": 20
+}

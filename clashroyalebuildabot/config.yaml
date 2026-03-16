@@ -1,0 +1,44 @@
+adb:
+  adb_executable: ""
+  device_serial: ""
+  ip: 127.0.0.1
+bot:
+  auto_start_game: false
+  load_deck: false
+  log_level: INFO
+  policy_mode: heuristic
+dataset:
+  auto_label_actions: true
+  auto_label_confidence_threshold: 0.7
+  click_capture_enabled: false
+  click_capture_game_bounds:
+    bottom: 0
+    left: 0
+    right: 0
+    top: 0
+  click_capture_generate_labels: false
+  click_capture_window_keywords:
+  - ldplayer
+  - clash royale
+  click_label_confidence_threshold: 0.85
+  click_label_low_confidence_threshold: 0.6
+  collect_only: false
+  dedupe_frames: true
+  enabled: false
+  filter_uninteresting_frames: true
+  output_dir: dataset
+  save_interval_sec: 0.75
+  save_only_ingame: true
+  save_screenshots: false
+ingame:
+  play_action: 0.9
+  prequeue_elixir_margin: 0.0
+policy:
+  model_metadata_path: training/artifacts/policy_cleaned_metadata.json
+  model_profile: cleaned
+  model_shortlist_top_k: 32
+  model_weights_path: training/artifacts/policy_cleaned_weights.npz
+visuals:
+  save_images: false
+  save_labels: false
+  show_images: false

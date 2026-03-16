@@ -1,0 +1,16 @@
+{
+  "mode": "noisy",
+  "dataset_csv": "D:\\Programms\\CR_bot\\ClashRoyaleBuildABot-main\\training\\artifacts\\imitation_dataset_noisy.csv",
+  "train_rows": 6128,
+  "test_rows": 1547,
+  "train_groups": 185,
+  "test_groups": 47,
+  "numeric_feature_count": 29,
+  "categorical_hash_dim": 512,
+  "train_rank_loss": 0.7096407234744773,
+  "test_rank_loss": 0.7941508582105673,
+  "train_group_top1_accuracy": 0.8648648648648649,
+  "test_group_top1_accuracy": 0.851063829787234,
+  "model_weights_path": "D:\\Programms\\CR_bot\\ClashRoyaleBuildABot-main\\training\\artifacts\\policy_noisy_weights.npz",
+  "model_metadata_path": "D:\\Programms\\CR_bot\\ClashRoyaleBuildABot-main\\training\\artifacts\\policy_noisy_metadata.json"
+}
