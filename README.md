@@ -1,50 +1,95 @@
-# Riet9 Royale Lab
+<p align="center">
+  <img src="cosmetics/logo.png" alt="Riet9 Royale Lab" width="260">
+</p>
 
-`Riet9 Royale Lab` is a custom Clash Royale bot workspace focused on live vision, tactical iteration, deck capture, dataset tooling, and fast debugging.
+<h1 align="center">Riet9 Royale Lab</h1>
 
-GitHub: [riet9](https://github.com/riet9)
+<p align="center">
+  A custom Clash Royale bot workspace for live vision, tactical iteration, deck capture,
+  dataset tooling, and fast local experimentation.
+</p>
 
-## What Is Inside
+<p align="center">
+  <img src="cosmetics/background.png" alt="Riet9 Royale Lab banner">
+</p>
 
-- custom desktop control panel
-- live emulator capture with visualizer
-- heuristic and model policy modes
-- dataset logging and labeling tools
-- scenario tags and outcome scoring
-- current-deck capture from the in-game collection screen
+<p align="center">
+  <a href="https://github.com/riet9">GitHub by riet9</a>
+</p>
 
-## Main App
+## Overview
+
+`Riet9 Royale Lab` is a personal Clash Royale bot lab built around:
+- desktop control and live debugging
+- emulator vision and battlefield parsing
+- heuristic gameplay iteration
+- scenario-aware dataset review
+- deck capture from the Collection screen
+- training and policy experiments
+
+## Safety And Intended Use
+
+This repository is intended for:
+- local development
+- private testing
+- controlled bot experiments
+- friendly or sandbox-style environments
+
+Do not use this project:
+- against real human players
+- on live ranked or public matchmaking
+- in ways that violate Supercell Terms of Service
+- in ways that violate emulator, platform, or game rules
+- for harassment, unfair play, evasion, or abusive automation
+
+If you use or modify this code, you are responsible for using it ethically and within the rules of the platforms and games involved.
+
+## Main Features
+
+- Custom desktop UI with live visualizer and settings panel
+- Heuristic and model policy modes
+- Scenario tags and outcome scoring
+- Dataset logging and labeling tools
+- Current deck capture from the in-game Collection screen
+- Faster non-blocking gameplay loop and screen refresh pipeline
+
+## Quick Start
+
+Launch the desktop UI:
 
 ```powershell
 & "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\main.py"
 ```
 
 Recommended fast gameplay setup:
-- disable visualizer
-- disable dataset logging
-- keep action delay conservative while testing live matches
+- keep visualizer off during live tests
+- keep dataset logging off during ordinary matches
+- use a conservative action delay while tuning heuristics
 
 ## Save Current Deck
 
-Open `Decks -> Collection` inside Clash Royale, then use `Save Current Deck` in the app settings.
+Open `Decks -> Collection` inside Clash Royale, then click `Save Current Deck` in the app.
 
-The app will:
-- detect the visible 8-card deck
-- store it in `config.yaml`
-- reuse it on startup if all cards are supported by existing action classes
+This workflow:
+- reads the visible 8-card deck
+- stores it in `config.yaml`
+- reuses it on startup if all cards are supported by the current action set
 
-If unsupported cards are detected, the app keeps the saved deck in config but falls back to the default supported deck when launching the bot.
+If unsupported cards are found, the app keeps the saved deck in config but falls back to the default supported deck when launching the bot.
 
-## Labeler
+## Labeling
+
+Open the labeler:
 
 ```powershell
 & "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\tools\label_dataset.py"
 ```
 
-Use it mainly for:
-- reviewing `bot_played`
-- correcting bad actions
-- confirming useful human actions
+Best uses:
+- review `bot_played`
+- reject bad bot actions
+- save better actions manually
+- confirm strong human-action examples
 
 ## Training
 
@@ -61,8 +106,9 @@ Train a policy:
 & "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\train_policy.py" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\artifacts\imitation_dataset_cleaned.csv" cleaned
 ```
 
-## Notes
+## Project Notes
 
-- This project is tuned for local experimentation and iterative bot improvement.
-- Live gameplay quality depends heavily on capture latency and detector stability.
-- For best responsiveness, keep dataset logging off during ordinary bot matches.
+- This repo is optimized for iterative local bot development, not polished public deployment.
+- Gameplay quality still depends heavily on capture latency, detector quality, and heuristic stability.
+- Some decks are better supported than others because action coverage is still incomplete.
+- The fastest gameplay tests usually come from disabling visualizer and dataset logging unless you are actively debugging.

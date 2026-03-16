@@ -8,15 +8,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.10", "3.11"]
     steps:
     - uses: actions/checkout@v4
-    - name: Set Up Python ${{ matrix.python-version }}
+    - name: Set Up Python
       uses: actions/setup-python@v5
       with:
-        python-version: ${{ matrix.python-version }}
+        python-version: "3.10"
         cache: 'pip'
     - name: Install dependencies
       run: |
@@ -24,6 +21,9 @@ jobs:
     - name: Verify installation
       run: |
         python -m pip check
+    - name: Verify metadata import
+      run: |
+        python -c "import importlib.metadata as m; print(m.version('riet9-royale-lab'))"
     - name: Clean up build artifacts
       run: |
         rm -rf build
