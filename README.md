@@ -17,6 +17,9 @@
   <a href="https://github.com/riet9">GitHub by riet9</a>
 </p>
 
+> [!WARNING]
+> This project is currently on indefinite hiatus. The repository is being kept online as a local bot lab, reference implementation, and experimental archive, but active development is paused for now.
+
 ## Overview
 
 `Riet9 Royale Lab` is a personal Clash Royale bot lab built around:
@@ -44,6 +47,16 @@ Do not use this project:
 
 If you use or modify this code, you are responsible for using it ethically and within the rules of the platforms and games involved.
 
+This repository should be treated as:
+- a local research sandbox
+- a private tooling workspace
+- a paused experiment archive
+
+It should not be treated as:
+- a production-ready bot
+- a fair-play-safe public automation tool
+- something to deploy against real players
+
 ## Main Features
 
 - Custom desktop UI with live visualizer and settings panel
@@ -52,6 +65,22 @@ If you use or modify this code, you are responsible for using it ethically and w
 - Dataset logging and labeling tools
 - Current deck capture from the in-game Collection screen
 - Faster non-blocking gameplay loop and screen refresh pipeline
+
+## Current Status
+
+Development is currently paused on an indefinite basis.
+
+The project is still useful as:
+- a vision and detector playground
+- a heuristic-bot prototype
+- a dataset and labeling workspace
+- a personal archive of experiments around Clash Royale automation
+
+But you should expect:
+- unfinished gameplay logic
+- incomplete deck/action coverage
+- fragile emulator and capture behavior
+- no guarantee of future updates
 
 ## Quick Start
 
@@ -112,3 +141,4 @@ Train a policy:
 - Gameplay quality still depends heavily on capture latency, detector quality, and heuristic stability.
 - Some decks are better supported than others because action coverage is still incomplete.
 - The fastest gameplay tests usually come from disabling visualizer and dataset logging unless you are actively debugging.
+- Active development is paused, so future fixes and upgrades may or may not happen.
