@@ -138,6 +138,25 @@ Train a policy:
 ```powershell
 & "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\.venv\Scripts\python.exe" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\train_policy.py" "D:\Programms\CR_bot\ClashRoyaleBuildABot-main\training\artifacts\imitation_dataset_cleaned.csv" cleaned
 ```
+## Recommended Settings
+
+For fast local gameplay testing:
+- `policy_mode: heuristic`
+- `play_action: 0.9`
+- `prequeue_elixir_margin: 0.9`
+- `show_images: false`
+- `dataset.enabled: false`
+
+For visual debugging:
+- `show_images: true`
+- `dataset.enabled: false`
+
+For dataset collection:
+- `dataset.enabled: true`
+- `collect_only: true`
+- `click_capture_enabled: true`
+- `save_screenshots: true`
+
 
 ## Project Notes
 
